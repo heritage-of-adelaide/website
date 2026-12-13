@@ -354,6 +354,9 @@ footer {
 }
 
 .record-map-preview {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   height: 185px;
   border: 1px solid var(--rule);
   background: var(--media-background);
@@ -361,6 +364,7 @@ footer {
 
 .record-map-pin::before {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
   border: 1px solid var(--catalogue-accent-text);
@@ -371,10 +375,18 @@ footer {
   content: "";
 }
 
-.record-map figcaption {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.4;
+.record-map-open {
+  position: absolute;
+  inset: 0;
+  z-index: 800;
+}
+
+.record-map-open:hover {
+  background: transparent;
+}
+
+.record-map-open:focus-visible {
+  outline-offset: -4px;
 }
 
 /* Narrow layouts */

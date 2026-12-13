@@ -9,8 +9,8 @@
   {% if page.layout == "record" %}
   {% assign record_site = site.sites | where: "slug", page.site | first %}
   {% if record_site.latitude and record_site.latitude != "" and record_site.longitude and record_site.longitude != "" %}
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+  <script defer src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/record-map.js' | relative_url }}"></script>
   {% endif %}
   {% endif %}

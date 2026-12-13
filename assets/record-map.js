@@ -16,6 +16,7 @@ if (preview && window.L) {
       dragging: false,
       keyboard: false,
     }).setView(coordinates, zoom);
+    map.attributionControl.setPrefix(false);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
