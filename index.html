@@ -33,11 +33,13 @@ layout: default
         </nav>
         <section class="box" aria-labelledby="notice-title">
           <h2 id="notice-title">{{ noticeboard.heading | escape }}</h2>
+          {% for notice in noticeboard.notices %}
           <div class="notice-body">
-            {% if noticeboard.title %}<p><strong>{{ noticeboard.title | escape }}</strong></p>{% endif %}
-            {{ noticeboard.body | markdownify }}
-            {% if noticeboard.status %}<p class="notice-status">{{ noticeboard.status | escape }}</p>{% endif %}
+            {% if notice.title and notice.title != "" %}<p><strong>{{ notice.title | escape }}</strong></p>{% endif %}
+            {{ notice.body | markdownify }}
+            {% if notice.status and notice.status != "" %}<p class="notice-status">{{ notice.status | escape }}</p>{% endif %}
           </div>
+          {% endfor %}
         </section>
       </aside>
 

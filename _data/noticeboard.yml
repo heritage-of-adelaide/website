@@ -1,4 +1,5 @@
 heading: Noticeboard
-title: First fieldwork day
-body: The warehouses and wool stores of Port Adelaide are a possible site for our first outing.
-status: Date and meeting place to be announced.
+notices:
+  - title: First fieldwork day
+    body: The warehouses and wool stores of Port Adelaide are a possible site for our first outing.
+    status: Date and meeting place to be announced.

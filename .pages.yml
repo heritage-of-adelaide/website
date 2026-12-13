@@ -38,9 +38,17 @@ content:
     operations: false
     fields:
       - { name: heading, label: Panel heading, type: string, required: true }
-      - { name: title, label: Notice title, type: string }
-      - { name: body, label: Notice, type: rich-text }
-      - { name: status, label: Status line, type: string }
+      - name: notices
+        label: Notices
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Notice, type: rich-text }
+          - { name: status, label: Status line, type: string }
 
   - name: sites
     label: Sites

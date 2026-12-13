@@ -210,6 +210,10 @@ footer {
   font-size: 15px;
 }
 
+.notice-body + .notice-body {
+  border-top: 1px solid var(--rule);
+}
+
 .notice-body p {
   margin: 0 0 7px;
 }
