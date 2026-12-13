@@ -1,0 +1,14 @@
+          {% assign places = site.sites | sort_natural: "title" %}
+          {% for place in places %}
+          {% assign entries = site.records | where: "site", place.slug | sort_natural: "title" %}
+          {% if entries.size > 0 %}
+          <div class="site-records" id="site-{{ place.slug | escape }}">
+            <h3>{{ place.title | escape }}</h3>
+            <ul>
+              {% for entry in entries %}
+              <li><a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }}</a> <span class="site-record-type">{{ entry.media_type | escape }}{% if entry.example %} · Example record{% endif %}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          {% endfor %}

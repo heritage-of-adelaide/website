@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign home_url = '/' | relative_url %}
+{% assign catalogue = site.data.home.sections | where: "anchor", "records" | first %}
 {% assign place = site.sites | where: "slug", page.site | first %}
 {% assign media_url = page.media | relative_url %}
     <header class="masthead">
@@ -13,7 +14,7 @@ layout: default
 
     <main class="record-page">
       <nav class="record-path" aria-label="Catalogue location">
-        <a href="{{ home_url }}#records">{{ site.data.home.records.heading | escape }}</a>
+        <a href="{{ home_url }}#records">{{ catalogue.heading | default: "The record" | escape }}</a>
         {% if place %}
         <span aria-hidden="true">›</span>
         <a href="{{ home_url }}#site-{{ place.slug | escape }}">{{ place.title | escape }}</a>

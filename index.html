@@ -3,6 +3,8 @@ layout: default
 ---
 {% assign home = site.data.home %}
 {% assign noticeboard = site.data.noticeboard %}
+{% assign catalogue = home.sections | where: "anchor", "records" | first %}
+{% assign catalogue_heading = catalogue.heading | default: "The record" %}
     <header class="masthead">
       <div class="masthead-inner">
         <img class="fountain" src="{{ '/assets/fountain.webp' | relative_url }}" alt="" width="65" height="150">
@@ -19,10 +21,14 @@ layout: default
         <nav class="box" aria-label="Site contents">
           <h2>{{ home.contents_title | escape }}</h2>
           <ul>
-            <li><a href="#about">{{ home.about.heading | escape }}</a></li>
-            <li><a href="#fieldwork">{{ home.fieldwork.heading | escape }}</a></li>
-            <li><a href="#records">{{ home.records.heading | escape }}</a></li>
-            <li><a href="#take-part">{{ home.take_part.heading | escape }}</a></li>
+            {% for section in home.sections %}
+            {% assign fallback_anchor = forloop.index | prepend: "section-" %}
+            {% assign anchor = section.anchor | default: fallback_anchor %}
+            <li><a href="#{{ anchor | escape }}">{{ section.heading | escape }}</a></li>
+            {% endfor %}
+            {% unless catalogue %}
+            <li><a href="#records">{{ catalogue_heading | escape }}</a></li>
+            {% endunless %}
           </ul>
         </nav>
         <section class="box" aria-labelledby="notice-title">
@@ -36,34 +42,21 @@ layout: default
       </aside>
 
       <main class="home-content">
-        <section id="about">
-          {% include home-section.html section=home.about %}
-        </section>
-
-        <section id="fieldwork">
-          {% include home-section.html section=home.fieldwork %}
-        </section>
-
-        <section id="records">
-          {% include home-section.html section=home.records %}
-          {% assign places = site.sites | sort_natural: "title" %}
-          {% for place in places %}
-          {% assign entries = site.records | where: "site", place.slug | sort_natural: "title" %}
-          {% if entries.size > 0 %}
-          <div class="site-records" id="site-{{ place.slug | escape }}">
-            <h3>{{ place.title | escape }}</h3>
-            <ul>
-              {% for entry in entries %}
-              <li><a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }}</a> <span class="site-record-type">{{ entry.media_type | escape }}{% if entry.example %} · Example record{% endif %}</span></li>
-              {% endfor %}
-            </ul>
-          </div>
+        {% for section in home.sections %}
+        {% assign fallback_anchor = forloop.index | prepend: "section-" %}
+        {% assign anchor = section.anchor | default: fallback_anchor %}
+        <section id="{{ anchor | escape }}">
+          {% include home-section.html section=section %}
+          {% if anchor == "records" %}
+          {% include catalogue-list.html %}
           {% endif %}
-          {% endfor %}
         </section>
-
-        <section id="take-part">
-          {% include home-section.html section=home.take_part %}
+        {% endfor %}
+        {% unless catalogue %}
+        <section id="records">
+          <h2>{{ catalogue_heading | escape }}</h2>
+          {% include catalogue-list.html %}
         </section>
+        {% endunless %}
       </main>
     </div>

@@ -6,28 +6,29 @@ established: 'Est. 2026'
 motto: 'A record of the places we stand to lose.'
 contents_title: 'Contents'
 
-about:
-  heading: 'Welcome to the Society'
-  image: '/assets/heritage-illustration.webp'
-  image_alt: 'Black-and-white illustration of a domed building'
-  body: |-
-    We are an informal group interested in recording Adelaide’s historic buildings, sites, views and landscapes as the city changes around them.
+sections:
+  - anchor: about
+    heading: 'Welcome to the Society'
+    image: '/assets/heritage-illustration.webp'
+    image_alt: 'Black-and-white illustration of a domed building'
+    body: |-
+      We are an informal group interested in recording Adelaide’s historic buildings, sites, views and landscapes as the city changes around them.
 
-    Our inspiration is the Society for Photographing the Relics of Old London. Beginning in 1875, its photographers and architects made 120 images of historic London buildings, many threatened with demolition. We want to make a record of Adelaide’s places in the same spirit.
+      Our inspiration is the Society for Photographing the Relics of Old London. Beginning in 1875, its photographers and architects made 120 images of historic London buildings, many threatened with demolition. We want to make a record of Adelaide’s places in the same spirit.
 
-fieldwork:
-  heading: 'Fieldwork days'
-  body: |-
-    The idea is simple. We meet at an agreed place and time, then spread out to record what we find. We might take photographs, make films or sound recordings, draw, interview people or write notes.
+  - anchor: fieldwork
+    heading: 'Fieldwork days'
+    body: |-
+      The idea is simple. We meet at an agreed place and time, then spread out to record what we find. We might take photographs, make films or sound recordings, draw, interview people or write notes.
 
-    It’s as much an art project as a heritage survey. The aim is to gather a varied record, from the broad view of a place to the details a passer-by might miss.
+      It’s as much an art project as a heritage survey. The aim is to gather a varied record, from the broad view of a place to the details a passer-by might miss.
 
-records:
-  heading: 'The record'
-  body: |-
-    We hope to share the work from each outing online and find a home for it in an archive. The Society is still getting started, and an archival partner is yet to be decided.
+  - anchor: records
+    heading: 'The record'
+    body: |-
+      We hope to share the work from each outing online and find a home for it in an archive. The Society is still getting started, and an archival partner is yet to be decided.
 
-take_part:
-  heading: 'Taking part'
-  body: |-
-    You don’t need specialist equipment or experience. Bring whatever you like to work with, even if it’s just a notebook. Check the [noticeboard](#notice-title) for details of our first outing as plans take shape.
+  - anchor: take-part
+    heading: 'Taking part'
+    body: |-
+      You don’t need specialist equipment or experience. Bring whatever you like to work with, even if it’s just a notebook. Check the [noticeboard](#notice-title) for details of our first outing as plans take shape.
