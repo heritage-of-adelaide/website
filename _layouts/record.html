@@ -1,0 +1,99 @@
+---
+layout: default
+---
+{% assign home_url = '/' | relative_url %}
+{% assign place = site.sites | where: "slug", page.site | first %}
+{% assign media_url = page.media | relative_url %}
+    <header class="masthead">
+      <div class="masthead-inner record-masthead">
+        <img class="fountain" src="{{ '/assets/fountain.webp' | relative_url }}" alt="" width="65" height="150">
+        <p><a href="{{ home_url }}">{% include society-name.html %}</a></p>
+      </div>
+    </header>
+
+    <main class="record-page">
+      <nav class="record-path" aria-label="Catalogue location">
+        <a href="{{ home_url }}#records">{{ site.data.home.records.heading | escape }}</a>
+        {% if place %}
+        <span aria-hidden="true">›</span>
+        <a href="{{ home_url }}#site-{{ place.slug | escape }}">{{ place.title | escape }}</a>
+        {% endif %}
+      </nav>
+
+      <header class="record-heading">
+        <p class="record-type">{{ page.media_type | escape }}</p>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.example %}<p class="record-status">Example catalogue record</p>{% endif %}
+      </header>
+
+      <div class="record-layout">
+        <div>
+          {% if page.media and page.media != "" %}
+          <figure class="record-media">
+            {% case page.media_type %}
+            {% when "Audio" %}
+            <audio controls preload="metadata" src="{{ media_url | escape }}" aria-label="{{ page.title | escape }}"></audio>
+            {% when "Video" %}
+            <video controls preload="metadata" src="{{ media_url | escape }}" aria-label="{{ page.title | escape }}">
+              {% if page.captions and page.captions != "" %}
+              <track kind="captions" src="{{ page.captions | relative_url | escape }}" srclang="en-AU" label="English" default>
+              {% endif %}
+            </video>
+            {% when "Document" %}
+            <a href="{{ media_url | escape }}">Open document</a>
+            {% else %}
+            <img src="{{ media_url | escape }}" alt="{{ page.media_alt | default: page.title | escape }}">
+            {% endcase %}
+            {% if page.caption and page.caption != "" %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+          </figure>
+          {% endif %}
+          <section class="record-notes" aria-labelledby="record-notes-title">
+            <h2 id="record-notes-title">About this record</h2>
+            {{ content }}
+            {% if page.source_url and page.source_url != "" %}
+            <p><a href="{{ page.source_url | escape }}">View source and catalogue details</a></p>
+            {% endif %}
+          </section>
+        </div>
+
+        <aside class="box record-details" aria-labelledby="record-details-title">
+          <h2 id="record-details-title">Record details</h2>
+          <dl>
+            <dt>Catalogue ID</dt>
+            <dd><code class="record-id">{{ page.catalogue_id | escape }}</code></dd>
+            <dt>Site</dt>
+            <dd>{% if place %}<a href="{{ home_url }}#site-{{ place.slug | escape }}">{{ place.title | escape }}</a>{% else %}{{ page.site | escape }}{% endif %}</dd>
+            <dt>Date</dt>
+            <dd>{{ page.record_date | default: "Unknown" | escape }}</dd>
+            <dt>Time</dt>
+            <dd>{{ page.record_time | default: "Unknown" | escape }}</dd>
+            {% if page.creator and page.creator != "" %}
+            <dt>{% if page.media_type == "Photograph" %}Photographer{% else %}Creator{% endif %}</dt>
+            <dd>{{ page.creator | escape }}</dd>
+            {% endif %}
+            {% if page.accession and page.accession != "" %}
+            <dt>Source accession</dt>
+            <dd>{{ page.accession | escape }}</dd>
+            {% endif %}
+            {% if page.rights and page.rights != "" %}
+            <dt>Rights</dt>
+            <dd>{% if page.rights_url and page.rights_url != "" %}<a href="{{ page.rights_url | escape }}">{{ page.rights | escape }}</a>{% else %}{{ page.rights | escape }}{% endif %}</dd>
+            {% endif %}
+          </dl>
+          {% if place.map_image and place.map_image != "" and place.map_url and place.map_url != "" %}
+          <figure class="record-map">
+            <a class="record-map-link site-map--{{ place.slug | slugify }}" href="{{ place.map_url | escape }}">
+              <img src="{{ place.map_image | relative_url | escape }}" alt="Map of {{ place.title | escape }}. Open the larger map.">
+            </a>
+            <figcaption>{{ place.map_caption | escape }} {{ page.location_note | escape }}
+              {% if place.map_credit and place.map_credit != "" %}<br>
+              {% if place.map_credit_url and place.map_credit_url != "" %}<a href="{{ place.map_credit_url | escape }}">{{ place.map_credit | escape }}</a>{% else %}{{ place.map_credit | escape }}{% endif %}
+              {% endif %}
+            </figcaption>
+          </figure>
+          {% elsif page.location_note and page.location_note != "" %}
+          <p class="record-map">{{ page.location_note | escape }}</p>
+          {% endif %}
+        </aside>
+      </div>
+    </main>

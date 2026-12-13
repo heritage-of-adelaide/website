@@ -1,0 +1,20 @@
+url: https://heritageofadelaide.au
+baseurl: ""
+theme: null
+timezone: Australia/Adelaide
+collections:
+  sites:
+    output: false
+  records:
+    output: true
+    permalink: /records/:path.html
+defaults:
+  - scope:
+      path: ""
+      type: records
+    values:
+      layout: record
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

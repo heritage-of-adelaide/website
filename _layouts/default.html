@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign home = site.data.home %}
+  <meta name="description" content="{{ page.description | default: home.description | escape }}">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ home.title_first_line | escape }} {{ home.title_second_line | escape }}</title>
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+<body id="top">
+  <div class="page">
+{{ content }}
+    <footer>
+      <span>{{ home.title_first_line | escape }} {{ home.title_second_line | escape }}</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

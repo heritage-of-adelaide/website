@@ -1,0 +1,143 @@
+media:
+  input: assets
+  output: /assets
+  extensions: [jpg, jpeg, png, webp, gif, avif, mp3, m4a, ogg, wav, mp4, webm, pdf, vtt]
+
+components:
+  home_section:
+    type: object
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: body, label: Text, type: rich-text, required: true }
+
+content:
+  - name: home
+    label: Homepage
+    type: file
+    path: _data/home.yml
+    operations: false
+    fields:
+      - { name: title_first_line, label: "Society name, first line", type: string, required: true }
+      - { name: title_second_line, label: "Society name, second line", type: string, required: true }
+      - { name: description, label: Search description, type: string, required: true }
+      - { name: location, label: Masthead location, type: string, required: true }
+      - { name: established, label: Established label, type: string, required: true }
+      - { name: motto, label: Motto, type: string, required: true }
+      - { name: contents_title, label: Contents heading, type: string, required: true }
+      - { name: illustration, label: Welcome illustration, type: image }
+      - { name: illustration_alt, label: Illustration alternative text, type: string }
+      - name: about
+        label: Welcome
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: nav_label, label: Contents link, type: string, required: true }
+          - { name: body, label: Text, type: rich-text, required: true }
+      - { name: fieldwork, label: Fieldwork days, component: home_section }
+      - { name: records, label: The record, component: home_section }
+      - { name: take_part, label: Taking part, component: home_section }
+
+  - name: noticeboard
+    label: Noticeboard
+    type: file
+    path: _data/noticeboard.yml
+    operations: false
+    fields:
+      - { name: heading, label: Panel heading, type: string, required: true }
+      - { name: title, label: Notice title, type: string }
+      - { name: body, label: Notice, type: rich-text }
+      - { name: status, label: Status line, type: string }
+
+  - name: sites
+    label: Sites
+    type: collection
+    path: _sites
+    filename: "{fields.slug}.md"
+    view:
+      primary: title
+      fields: [title, slug]
+    operations:
+      rename: false
+      delete: false
+    fields:
+      - { name: title, label: Site name, type: string, required: true }
+      - name: slug
+        label: Site slug
+        type: string
+        required: true
+        description: "Permanent identifier such as port-adelaide. Keep it stable once records link to this site."
+        pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+      - { name: map_image, label: Map image, type: image }
+      - { name: map_url, label: Larger map URL, type: string }
+      - { name: map_caption, label: Map caption, type: string }
+      - { name: map_credit, label: Map credit, type: string }
+      - { name: map_credit_url, label: Map credit URL, type: string }
+      - name: pin_top
+        label: Pin position down from top (%)
+        type: number
+        options: { min: 0, max: 100 }
+      - name: pin_left
+        label: Pin position across from left (%)
+        type: number
+        options: { min: 0, max: 100 }
+
+  - name: records
+    label: Records
+    type: collection
+    path: _records
+    filename: "/{site}/{catalogue_id}.md"
+    view:
+      primary: title
+      fields: [title, catalogue_id, site, media_type]
+    operations:
+      rename: false
+    fields:
+      - { name: title, label: Record title, type: string, required: true }
+      - name: site
+        label: Site
+        type: reference
+        required: true
+        options:
+          collection: sites
+          value: "{fields.slug}"
+          label: "{fields.title}"
+          search: title,slug
+      - name: catalogue_id
+        label: Catalogue ID
+        type: string
+        required: true
+        description: "Use a unique ID such as PA-0002. It sets the page address when the record is created."
+        pattern: "^[A-Z0-9]+(-[A-Z0-9]+)+$"
+      - name: media_type
+        label: Media type
+        type: select
+        required: true
+        options:
+          values: [Photograph, Artwork, Audio, Video, Document]
+      - name: media
+        label: Media file
+        type: file
+        required: true
+        description: "Select a file that matches the media type. Use MP4 or WebM for video, and MP3 or Ogg for audio."
+        options:
+          extensions: [jpg, jpeg, png, webp, gif, avif, mp3, m4a, ogg, wav, mp4, webm, pdf]
+      - { name: media_alt, label: Image alternative text, type: string }
+      - name: captions
+        label: Video captions
+        type: file
+        options:
+          extensions: [vtt]
+      - { name: caption, label: Media caption, type: string }
+      - name: record_date
+        label: Date recorded
+        type: string
+        description: "Use the precision you know, for example 13 December 2026 or Circa 1925."
+      - { name: record_time, label: Time recorded, type: string, description: "Include a time zone if known. Leave blank for unknown." }
+      - { name: creator, label: Photographer or creator, type: string }
+      - { name: accession, label: Source accession, type: string }
+      - { name: source_url, label: Source URL, type: string }
+      - { name: rights, label: Rights, type: string }
+      - { name: rights_url, label: Rights URL, type: string }
+      - { name: location_note, label: Location note, type: string }
+      - { name: example, label: Example record, type: boolean, default: false }
+      - { name: body, label: Notes or transcript, type: rich-text }

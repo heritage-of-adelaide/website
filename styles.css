@@ -1,3 +1,5 @@
+---
+---
 :root {
   color-scheme: light;
   --page-background: #e2a9f1;
@@ -81,6 +83,8 @@ main p:last-child,
 
 .illustration img,
 .record-media img,
+.record-media video,
+.record-media audio,
 .record-map-link img {
   display: block;
   width: 100%;
@@ -358,11 +362,13 @@ footer {
   border: 1px solid var(--rule);
 }
 
-/* Pin position as percentages of this map image, measured from its top left. */
-.port-adelaide-map {
-  --pin-top: 61.87%;
-  --pin-left: 47.09%;
+/* Store pin positions with the site so editors can add maps without editing CSS. */
+{% for place in site.sites %}
+.site-map--{{ place.slug | slugify }} {
+  --pin-top: {{ place.pin_top | default: 50 | plus: 0 }}%;
+  --pin-left: {{ place.pin_left | default: 50 | plus: 0 }}%;
 }
+{% endfor %}
 
 .record-map-link::after {
   position: absolute;
@@ -436,13 +442,6 @@ footer {
   }
 
   .sidebar {
-    grid-template-columns: 1fr 1fr;
     gap: 8px;
-  }
-}
-
-@media (max-width: 360px) {
-  .sidebar {
-    grid-template-columns: 1fr;
   }
 }
