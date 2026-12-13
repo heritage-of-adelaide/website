@@ -83,7 +83,7 @@ layout: default
           </dl>
           {% if place.latitude and place.latitude != "" and place.longitude and place.longitude != "" %}
           <div class="record-map record-map-preview" role="group" aria-label="Map pin for {{ place.title | escape }}" data-latitude="{{ place.latitude | escape }}" data-longitude="{{ place.longitude | escape }}" data-zoom="{{ site.map_zoom }}" hidden>
-            <a class="record-map-open" aria-label="Open larger map of {{ place.title | escape }}" href="https://www.openstreetmap.org/?mlat={{ place.latitude | escape }}&amp;mlon={{ place.longitude | escape }}#map={{ site.map_zoom }}/{{ place.latitude | escape }}/{{ place.longitude | escape }}"{% if place.map_caption or page.location_note %} aria-description="{{ place.map_caption | escape }} {{ page.location_note | escape }}"{% endif %}></a>
+            <a class="record-map-open" aria-label="Open larger map of {{ place.title | escape }}" href="https://www.openstreetmap.org/?mlat={{ place.latitude | escape }}&amp;mlon={{ place.longitude | escape }}#map={{ site.map_zoom }}/{{ place.latitude | escape }}/{{ place.longitude | escape }}"{% if page.location_note and page.location_note != "" %} aria-description="{{ page.location_note | escape }}"{% endif %}></a>
           </div>
           {% elsif page.location_note and page.location_note != "" %}
           <p class="record-map">{{ page.location_note | escape }}</p>
