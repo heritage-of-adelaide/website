@@ -67,19 +67,19 @@ content:
         required: true
         description: "Permanent identifier such as port-adelaide. Keep it stable once records link to this site."
         pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
-      - { name: map_image, label: Map image, type: image }
-      - { name: map_url, label: Larger map URL, type: string }
+      - name: latitude
+        label: Latitude
+        type: number
+        required: true
+        description: "GPS latitude in decimal degrees. Use a negative value for South Australia."
+        options: { min: -85.05112878, max: 85.05112878 }
+      - name: longitude
+        label: Longitude
+        type: number
+        required: true
+        description: "GPS longitude in decimal degrees."
+        options: { min: -180, max: 180 }
       - { name: map_caption, label: Map caption, type: string }
-      - { name: map_credit, label: Map credit, type: string }
-      - { name: map_credit_url, label: Map credit URL, type: string }
-      - name: pin_top
-        label: Pin position down from top (%)
-        type: number
-        options: { min: 0, max: 100 }
-      - name: pin_left
-        label: Pin position across from left (%)
-        type: number
-        options: { min: 0, max: 100 }
 
   - name: records
     label: Records

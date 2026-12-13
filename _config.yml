@@ -2,6 +2,7 @@ url: https://heritageofadelaide.au
 baseurl: ""
 theme: null
 timezone: Australia/Adelaide
+map_zoom: 16
 collections:
   sites:
     output: false

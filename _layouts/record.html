@@ -80,15 +80,12 @@ layout: default
             <dd>{% if page.rights_url and page.rights_url != "" %}<a href="{{ page.rights_url | escape }}">{{ page.rights | escape }}</a>{% else %}{{ page.rights | escape }}{% endif %}</dd>
             {% endif %}
           </dl>
-          {% if place.map_image and place.map_image != "" and place.map_url and place.map_url != "" %}
+          {% if place.latitude and place.latitude != "" and place.longitude and place.longitude != "" %}
           <figure class="record-map">
-            <a class="record-map-link site-map--{{ place.slug | slugify }}" href="{{ place.map_url | escape }}">
-              <img src="{{ place.map_image | relative_url | escape }}" alt="Map of {{ place.title | escape }}. Open the larger map.">
-            </a>
-            <figcaption>{{ place.map_caption | escape }} {{ page.location_note | escape }}
-              {% if place.map_credit and place.map_credit != "" %}<br>
-              {% if place.map_credit_url and place.map_credit_url != "" %}<a href="{{ place.map_credit_url | escape }}">{{ place.map_credit | escape }}</a>{% else %}{{ place.map_credit | escape }}{% endif %}
-              {% endif %}
+            <div class="record-map-preview" role="group" aria-label="Map pin for {{ place.title | escape }}" data-latitude="{{ place.latitude | escape }}" data-longitude="{{ place.longitude | escape }}" data-zoom="{{ site.map_zoom }}" hidden></div>
+            <figcaption>
+              {{ place.map_caption | escape }} {{ page.location_note | escape }}
+              <a href="https://www.openstreetmap.org/?mlat={{ place.latitude | escape }}&amp;mlon={{ place.longitude | escape }}#map={{ site.map_zoom }}/{{ place.latitude | escape }}/{{ place.longitude | escape }}">Open larger map</a>
             </figcaption>
           </figure>
           {% elsif page.location_note and page.location_note != "" %}
