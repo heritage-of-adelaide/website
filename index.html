@@ -19,7 +19,7 @@ layout: default
         <nav class="box" aria-label="Site contents">
           <h2>{{ home.contents_title | escape }}</h2>
           <ul>
-            <li><a href="#about">{{ home.about.nav_label | escape }}</a></li>
+            <li><a href="#about">{{ home.about.heading | escape }}</a></li>
             <li><a href="#fieldwork">{{ home.fieldwork.heading | escape }}</a></li>
             <li><a href="#records">{{ home.records.heading | escape }}</a></li>
             <li><a href="#take-part">{{ home.take_part.heading | escape }}</a></li>
@@ -36,24 +36,16 @@ layout: default
       </aside>
 
       <main class="home-content">
-        <section id="about" class="intro">
-          <h2>{{ home.about.heading | escape }}</h2>
-          {% if home.illustration %}
-          <figure class="illustration">
-            <img src="{{ home.illustration | relative_url | escape }}" alt="{{ home.illustration_alt | escape }}">
-          </figure>
-          {% endif %}
-          {{ home.about.body | markdownify }}
+        <section id="about">
+          {% include home-section.html section=home.about %}
         </section>
 
         <section id="fieldwork">
-          <h2>{{ home.fieldwork.heading | escape }}</h2>
-          {{ home.fieldwork.body | markdownify }}
+          {% include home-section.html section=home.fieldwork %}
         </section>
 
         <section id="records">
-          <h2>{{ home.records.heading | escape }}</h2>
-          {{ home.records.body | markdownify }}
+          {% include home-section.html section=home.records %}
           {% assign places = site.sites | sort_natural: "title" %}
           {% for place in places %}
           {% assign entries = site.records | where: "site", place.slug | sort_natural: "title" %}
@@ -71,8 +63,7 @@ layout: default
         </section>
 
         <section id="take-part">
-          <h2>{{ home.take_part.heading | escape }}</h2>
-          {{ home.take_part.body | markdownify }}
+          {% include home-section.html section=home.take_part %}
         </section>
       </main>
     </div>

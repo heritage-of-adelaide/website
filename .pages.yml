@@ -9,6 +9,8 @@ components:
     fields:
       - { name: heading, label: Heading, type: string, required: true }
       - { name: body, label: Text, type: rich-text, required: true }
+      - { name: image, label: Image, type: image }
+      - { name: image_alt, label: Image alternative text, type: string, description: "Describe the image if it adds information. Leave blank for decorative images." }
 
 content:
   - name: home
@@ -24,15 +26,7 @@ content:
       - { name: established, label: Established label, type: string, required: true }
       - { name: motto, label: Motto, type: string, required: true }
       - { name: contents_title, label: Contents heading, type: string, required: true }
-      - { name: illustration, label: Welcome illustration, type: image }
-      - { name: illustration_alt, label: Illustration alternative text, type: string }
-      - name: about
-        label: Welcome
-        type: object
-        fields:
-          - { name: heading, label: Heading, type: string, required: true }
-          - { name: nav_label, label: Contents link, type: string, required: true }
-          - { name: body, label: Text, type: rich-text, required: true }
+      - { name: about, label: Welcome, component: home_section }
       - { name: fieldwork, label: Fieldwork days, component: home_section }
       - { name: records, label: The record, component: home_section }
       - { name: take_part, label: Taking part, component: home_section }

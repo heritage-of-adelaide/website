@@ -1,0 +1,7 @@
+          <h2>{{ include.section.heading | escape }}</h2>
+          {% if include.section.image and include.section.image != "" %}
+          <figure class="illustration">
+            <img src="{{ include.section.image | relative_url | escape }}" alt="{{ include.section.image_alt | escape }}">
+          </figure>
+          {% endif %}
+          {{ include.section.body | markdownify }}

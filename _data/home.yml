@@ -5,12 +5,11 @@ location: 'Adelaide, South Australia'
 established: 'Est. 2026'
 motto: 'A record of the places we stand to lose.'
 contents_title: 'Contents'
-illustration: '/assets/heritage-illustration.webp'
-illustration_alt: 'Black-and-white illustration of a domed building'
 
 about:
   heading: 'Welcome to the Society'
-  nav_label: 'About the Society'
+  image: '/assets/heritage-illustration.webp'
+  image_alt: 'Black-and-white illustration of a domed building'
   body: |-
     We are an informal group interested in recording Adelaide’s historic buildings, sites, views and landscapes as the city changes around them.
 

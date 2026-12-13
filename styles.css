@@ -218,7 +218,7 @@ footer {
   font-style: italic;
 }
 
-.intro {
+.home-content > section {
   display: flow-root;
 }
 
