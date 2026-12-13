@@ -4,7 +4,7 @@ Jekyll builds the static site from the HTML layouts, shared stylesheet, and cont
 
 ## Edit in Pages CMS
 
-1. Sign in to [Pages CMS](https://app.pagescms.org/) with GitHub and select `heritage-of-adelaide-society/website`. Choose the branch you want to edit. Pages CMS reads the forms from that branch’s `.pages.yml`.
+1. Sign in to [Pages CMS](https://app.pagescms.org/) with GitHub and select `heritage-of-adelaide/website`. Choose the branch you want to edit. Pages CMS reads the forms from that branch’s `.pages.yml`.
 2. Open **Homepage** to edit the masthead, welcome illustration, and homepage sections. Open **Noticeboard** to edit the notice text and status.
 3. To add a catalogue page, open **Records**, select **New entry**, choose a site, and enter a unique catalogue ID. Choose a media type and pick a matching file. Add descriptive alternative text for images, a transcript for audio, or WebVTT captions for video when available. The form accepts exact or approximate dates and leaves unknown dates and times blank.
 4. If the place is new, add it under **Sites** first. Its site slug must be unique. The optional map image and URL are shared across the site’s records. Set pin coordinates as percentages down and across from the image’s top-left corner, and credit the map provider.
